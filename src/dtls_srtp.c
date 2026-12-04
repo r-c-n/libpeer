@@ -673,10 +673,10 @@ static void nss_keylog_export(void *p_expkey,
     len += sprintf(nss_keylog_line + len, "\n");
     nss_keylog_line[len] = '\0';
 
-    LOGI("\n");
-    LOGI("---------------- NSS KEYLOG -----------------\n");
-    LOGI("%s", nss_keylog_line);
-    LOGI("---------------------------------------------\n");
+    LOGD("\n");
+    LOGD("---------------- NSS KEYLOG -----------------\n");
+    LOGD("%s", nss_keylog_line);
+    LOGD("---------------------------------------------\n");
 
     mbedtls_platform_zeroize(nss_keylog_line,
                              sizeof(nss_keylog_line));
