@@ -20,6 +20,23 @@
 #define LOG_LEVEL LEVEL_INFO
 #endif
 
+#if CONFIG_USE_ZEPHYR
+
+#include <zephyr/logging/log.h>
+
+#ifdef LIBPEER_LOG_REGISTER
+LOG_MODULE_REGISTER(libpeer, CONFIG_LIBPEER_LOG_LEVEL);
+#else
+LOG_MODULE_DECLARE(libpeer, CONFIG_LIBPEER_LOG_LEVEL);
+#endif
+
+#define LOGD(fmt, ...) LOG_DBG(fmt, ##__VA_ARGS__)
+#define LOGI(fmt, ...) LOG_INF(fmt, ##__VA_ARGS__)
+#define LOGW(fmt, ...) LOG_WRN(fmt, ##__VA_ARGS__)
+#define LOGE(fmt, ...) LOG_ERR(fmt, ##__VA_ARGS__)
+
+#else
+
 #if LOG_REDIRECT
 void peer_log(char* level_tag, const char* file_name, int line_number, const char* fmt, ...);
 #define LOG_PRINT(level_tag, fmt, ...) \
@@ -52,6 +69,8 @@ void peer_log(char* level_tag, const char* file_name, int line_number, const cha
 #else
 #define LOGE(fmt, ...)
 #endif
+
+#endif // CONFIG_USE_ZEPHYR
 
 #define ALIGN32(num) ((num + 3) & ~3)
 

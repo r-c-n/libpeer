@@ -1,3 +1,6 @@
+#if CONFIG_USE_ZEPHYR
+#define LIBPEER_LOG_REGISTER
+#endif
 #if CONFIG_USE_LIBSRTP
 #include <srtp2/srtp.h>
 #endif
